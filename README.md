@@ -37,13 +37,8 @@ Projet réalisé dans le cadre du module **Développement des applications sécu
    ```
 
 ## Comptes de démonstration (Fixtures)
-- **Administrateur** : `admin@TuniPass.tn` / `Admin123!`
+- **Administrateur** : `admin@tunipass.tn` / `Admin123!`
 - **Clients** :
-  - `ranim@TuniPass.tn` / `Client123!`
-  - `tassnim@TuniPass.tn` / `Client123!`
-  - `salma@TuniPass.tn` / `Client123!`
-
-## Tests
-```bash
-php bin/phpunit
-```
+  - `ranim@tunipass.tn` / `Client123!`
+  - `tassnim@tunipass.tn` / `Client123!`
+  - `salma@tunipass.tn` / `Client123!`
