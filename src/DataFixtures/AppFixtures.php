@@ -26,7 +26,7 @@ class AppFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $admin = (new User())
-            ->setEmail('admin@eventhub.tn')
+            ->setEmail('admin@eventis.tn')
             ->setNom('Ferjaoui')
             ->setPrenom('Ranim')
             ->setTelephone('+216 20 100 200')
@@ -35,7 +35,7 @@ class AppFixtures extends Fixture
         $manager->persist($admin);
 
         $client1 = (new User())
-            ->setEmail('ranim@eventhub.tn')
+            ->setEmail('ranim@eventis.tn')
             ->setNom('Ferjaoui')
             ->setPrenom('Ranim')
             ->setTelephone('+216 21 111 111')
@@ -44,7 +44,7 @@ class AppFixtures extends Fixture
         $manager->persist($client1);
 
         $client2 = (new User())
-            ->setEmail('tassnim@eventhub.tn')
+            ->setEmail('tassnim@eventis.tn')
             ->setNom('Bes Laroussy')
             ->setPrenom('Tassnim')
             ->setTelephone('+216 22 222 222')
@@ -53,7 +53,7 @@ class AppFixtures extends Fixture
         $manager->persist($client2);
 
         $client3 = (new User())
-            ->setEmail('salma@eventhub.tn')
+            ->setEmail('salma@eventis.tn')
             ->setNom('Be Youssef')
             ->setPrenom('Salma')
             ->setTelephone('+216 23 333 333')
@@ -107,6 +107,7 @@ class AppFixtures extends Fixture
                 'titre' => 'Nuit Symphonique de Carthage',
                 'description' => 'Un concert exceptionnel réunissant l\'Orchestre Symphonique Tunisien sous les étoiles de Carthage.',
                 'date' => new \DateTime('+20 days 20:30'),
+                'affiche' => 'carthage-symphonique.jpg',
                 'category' => $catConcert,
                 'venue' => $venueCarthage,
                 'statut' => EventStatut::EN_COURS,
@@ -119,6 +120,7 @@ class AppFixtures extends Fixture
                 'titre' => 'TEK-UP CyberSec & Cloud Summit',
                 'description' => 'Conférence dédiée au développement d\'applications sécurisées, DevSecOps, OWASP et Symfony.',
                 'date' => new \DateTime('+12 days 09:00'),
+                'affiche' => 'cybersec-summit.jpg',
                 'category' => $catConf,
                 'venue' => $venueCongres,
                 'statut' => EventStatut::EN_COURS,
@@ -131,6 +133,7 @@ class AppFixtures extends Fixture
                 'titre' => 'Bootcamp Symfony 7 & Doctrine',
                 'description' => 'Atelier intensif d\'une journée sur la création d\'applications web sécurisées en PHP 8 et Symfony 7.',
                 'date' => new \DateTime('+18 days 09:30'),
+                'affiche' => 'bootcamp-symfony.jpg',
                 'category' => $catForm,
                 'venue' => $venueSousse,
                 'statut' => EventStatut::EN_COURS,
@@ -143,6 +146,7 @@ class AppFixtures extends Fixture
                 'titre' => 'Festival Jazz & Soul Méditerranée',
                 'description' => 'Trois heures de jazz contemporain et soul avec des artistes internationaux sur la scène de Carthage.',
                 'date' => new \DateTime('+35 days 21:00'),
+                'affiche' => 'jazz-mediterranee.jpg',
                 'category' => $catConcert,
                 'venue' => $venueCarthage,
                 'statut' => EventStatut::EN_COURS,
@@ -155,6 +159,7 @@ class AppFixtures extends Fixture
                 'titre' => 'Tournoi National E-Sport & Gaming',
                 'description' => 'Finales nationales de compétitions E-Sport avec retransmission sur écran géant et espace exposants.',
                 'date' => new \DateTime('+25 days 14:00'),
+                'affiche' => 'esport-gaming.jpg',
                 'category' => $catSport,
                 'venue' => $venueCongres,
                 'statut' => EventStatut::EN_COURS,
@@ -167,6 +172,7 @@ class AppFixtures extends Fixture
                 'titre' => 'Forum IA & Innovation Digitale',
                 'description' => 'Rencontre annuelle des acteurs de l\'intelligence artificielle, startups et chercheurs en Tunisie.',
                 'date' => new \DateTime('+45 days 09:00'),
+                'affiche' => 'forum-ia.svg',
                 'category' => $catConf,
                 'venue' => $venueSousse,
                 'statut' => EventStatut::REPORTE,
@@ -178,6 +184,7 @@ class AppFixtures extends Fixture
                 'titre' => 'Soirée Électro & Lumières (Édition Passée)',
                 'description' => 'Événement clôturé ayant réuni plus de 400 participants autour de performances audiovisuelles.',
                 'date' => new \DateTime('-10 days 21:00'),
+                'affiche' => 'soiree-electro.jpg',
                 'category' => $catConcert,
                 'venue' => $venueSousse,
                 'statut' => EventStatut::TERMINE,
@@ -193,6 +200,7 @@ class AppFixtures extends Fixture
                 ->setTitre($data['titre'])
                 ->setDescription($data['description'])
                 ->setDate($data['date'])
+                ->setAffiche($data['affiche'])
                 ->setCategory($data['category'])
                 ->setVenue($data['venue'])
                 ->setStatut($data['statut']);
@@ -210,7 +218,6 @@ class AppFixtures extends Fixture
             }
         }
 
-        // Sample paid orders for statistics and demo
         $sampleOrders = [
             ['user' => $client1, 'tt' => $createdTicketTypes[0], 'qty' => 2, 'statut' => CmdStatut::PAYE, 'date' => '-5 days'],
             ['user' => $client2, 'tt' => $createdTicketTypes[1], 'qty' => 1, 'statut' => CmdStatut::PAYE, 'date' => '-3 days'],

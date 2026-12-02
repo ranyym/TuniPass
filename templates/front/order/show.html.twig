@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Commande {{ order.reference }} — EventHub{% endblock %}
+{% block title %}Commande {{ order.reference }} — Eventis{% endblock %}
 
 {% block body %}
 <div class="container">
@@ -11,14 +11,14 @@
         </div>
         <div class="d-flex gap-2">
             {% if order.statut.value != 'annule' %}
-                <a href="{{ path('app_order_pdf', {id: order.id}) }}" class="btn btn-success">
+                <a href="{{ path('app_order_pdf', {id: order.id}) }}" class="btn btn-ev-primary rounded-pill px-3">
                     <i class="bi bi-file-earmark-pdf me-1"></i>Télécharger tous les billets (PDF)
                 </a>
             {% endif %}
             {% if order.isCancellable %}
                 <form action="{{ path('app_order_cancel', {id: order.id}) }}" method="post" onsubmit="return confirm('Confirmer l\'annulation de cette commande ?');">
                     <input type="hidden" name="_token" value="{{ csrf_token('order_cancel_' ~ order.id) }}">
-                    <button type="submit" class="btn btn-outline-danger">
+                    <button type="submit" class="btn btn-outline-danger rounded-pill px-3">
                         <i class="bi bi-x-circle me-1"></i>Annuler la commande
                     </button>
                 </form>
@@ -28,33 +28,27 @@
 
     <div class="row g-4 mb-4">
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body">
-                    <div class="text-muted small">Date de commande</div>
-                    <div class="fw-bold fs-5">{{ order.dateCommande|date('d/m/Y à H:i') }}</div>
-                </div>
+            <div class="ev-card p-4 h-100">
+                <div class="text-muted small">Date de commande</div>
+                <div class="fw-bold fs-5">{{ order.dateCommande|date('d/m/Y à H:i') }}</div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body">
-                    <div class="text-muted small">Statut</div>
-                    <div><span class="badge {{ order.statut.badgeClass }} fs-6">{{ order.statut.label }}</span></div>
-                </div>
+            <div class="ev-card p-4 h-100">
+                <div class="text-muted small">Statut</div>
+                <div><span class="badge rounded-pill {{ order.statut.badgeClass }} fs-6">{{ order.statut.label }}</span></div>
             </div>
         </div>
         <div class="col-md-4">
-            <div class="card border-0 shadow-sm h-100">
-                <div class="card-body">
-                    <div class="text-muted small">Montant total</div>
-                    <div class="fw-bold fs-4 text-primary">{{ order.montantTotal }} TND</div>
-                </div>
+            <div class="ev-card p-4 h-100">
+                <div class="text-muted small">Montant total</div>
+                <div class="fw-bold fs-4 text-primary">{{ order.montantTotal }} TND</div>
             </div>
         </div>
     </div>
 
-    <div class="card border-0 shadow-sm">
-        <div class="card-header bg-white py-3">
+    <div class="ev-card overflow-hidden">
+        <div class="card-header bg-white py-3 px-4 border-bottom">
             <h5 class="mb-0 fw-bold"><i class="bi bi-ticket-detailed me-2 text-primary"></i>Billets associés ({{ order.tickets|length }})</h5>
         </div>
         <div class="table-responsive">
@@ -79,11 +73,11 @@
                             <div class="small text-muted">{{ tt.event.date|date('d/m/Y H:i') }} — {{ tt.event.venue.nom }}</div>
                         </td>
                         <td>{{ tt.nom }} ({{ tt.zone.nom }})</td>
-                        <td><span class="badge bg-dark">{{ ticket.numPlace }}</span></td>
+                        <td><span class="badge bg-dark rounded-pill">{{ ticket.numPlace }}</span></td>
                         <td>{{ ticket.prixUnitaire }} TND</td>
                         <td class="text-end">
                             {% if order.statut.value != 'annule' %}
-                                <a href="{{ path('app_ticket_pdf', {id: ticket.id}) }}" class="btn btn-outline-primary btn-sm">
+                                <a href="{{ path('app_ticket_pdf', {id: ticket.id}) }}" class="btn btn-outline-primary btn-sm rounded-pill px-3">
                                     <i class="bi bi-qr-code me-1"></i>Télécharger
                                 </a>
                             {% else %}

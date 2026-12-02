@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+  <defs>
+    <radialGradient id="bgGlow1" cx="25%" cy="30%" r="60%">
+      <stop offset="0%" stop-color="#4f46e5" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bgGlow2" cx="80%" cy="75%" r="55%">
+      <stop offset="0%" stop-color="#0ea5e9" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#090d16" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="coreOrb" cx="45%" cy="40%" r="55%">
+      <stop offset="0%" stop-color="#f8fafc" stop-opacity="0.95"/>
+      <stop offset="35%" stop-color="#818cf8" stop-opacity="0.85"/>
+      <stop offset="75%" stop-color="#312e81" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0.1"/>
+    </radialGradient>
+    <linearGradient id="beam" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.9"/>
+      <stop offset="50%" stop-color="#818cf8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.9"/>
+    </linearGradient>
+    <filter id="blurSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="16"/>
+    </filter>
+  </defs>
+  <rect width="1280" height="720" fill="#090d16"/>
+  <rect width="1280" height="720" fill="url(#bgGlow1)"/>
+  <rect width="1280" height="720" fill="url(#bgGlow2)"/>
+  <g stroke="#334155" stroke-opacity="0.25" stroke-width="1">
+    <line x1="0" y1="144" x2="1280" y2="144"/><line x1="0" y1="288" x2="1280" y2="288"/>
+    <line x1="0" y1="432" x2="1280" y2="432"/><line x1="0" y1="576" x2="1280" y2="576"/>
+    <line x1="256" y1="0" x2="256" y2="720"/><line x1="512" y1="0" x2="512" y2="720"/>
+    <line x1="768" y1="0" x2="768" y2="720"/><line x1="1024" y1="0" x2="1024" y2="720"/>
+  </g>
+  <g stroke="url(#beam)" stroke-width="2" stroke-opacity="0.55" fill="none">
+    <path d="M 180 520 Q 420 220 640 360 T 1100 200"/>
+    <path d="M 140 240 Q 480 460 640 360 T 1120 510"/>
+    <line x1="360" y1="180" x2="640" y2="360"/>
+    <line x1="920" y1="170" x2="640" y2="360"/>
+    <line x1="380" y1="540" x2="640" y2="360"/>
+    <line x1="910" y1="545" x2="640" y2="360"/>
+    <line x1="360" y1="180" x2="920" y2="170"/>
+    <line x1="380" y1="540" x2="910" y2="545"/>
+  </g>
+  <circle cx="640" cy="360" r="170" fill="#6366f1" fill-opacity="0.25" filter="url(#blurSoft)"/>
+  <circle cx="640" cy="360" r="125" fill="url(#coreOrb)" stroke="#a5b4fc" stroke-opacity="0.5" stroke-width="2"/>
+  <circle cx="640" cy="360" r="185" fill="none" stroke="#38bdf8" stroke-opacity="0.3" stroke-width="1.5" stroke-dasharray="8 8"/>
+  <circle cx="640" cy="360" r="245" fill="none" stroke="#f59e0b" stroke-opacity="0.22" stroke-width="1"/>
+  <g fill="#e0e7ff">
+    <circle cx="360" cy="180" r="14" fill="#38bdf8"/>
+    <circle cx="920" cy="170" r="16" fill="#f59e0b"/>
+    <circle cx="380" cy="540" r="15" fill="#818cf8"/>
+    <circle cx="910" cy="545" r="14" fill="#38bdf8"/>
+    <circle cx="180" cy="520" r="9" fill="#c7d2fe"/>
+    <circle cx="1100" cy="200" r="10" fill="#fde68a"/>
+    <circle cx="140" cy="240" r="8" fill="#7dd3fc"/>
+    <circle cx="1120" cy="510" r="9" fill="#c7d2fe"/>
+  </g>
+</svg>

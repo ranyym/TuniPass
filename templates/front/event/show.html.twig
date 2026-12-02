@@ -1,114 +1,122 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ event.titre }} — EventHub{% endblock %}
+{% block title %}{{ event.titre }} — Eventis{% endblock %}
 
 {% block body %}
 <div class="container">
     <nav aria-label="breadcrumb" class="mb-3">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ path('app_home') }}">Catalogue</a></li>
-            <li class="breadcrumb-item active">{{ event.titre }}</li>
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}" class="text-decoration-none">Catalogue</a></li>
+            <li class="breadcrumb-item text-muted">{{ event.category.nom }}</li>
+            <li class="breadcrumb-item active fw-semibold">{{ event.titre }}</li>
         </ol>
     </nav>
 
-    <div class="row g-4">
-        <div class="col-lg-7">
-            <div class="card border-0 shadow-sm overflow-hidden mb-4">
+    <div class="ev-detail-banner p-4 p-md-5 mb-4">
+        {% if event.affiche %}
+            <div class="ev-detail-banner-bg" style="background-image: url('{{ asset('uploads/events/' ~ event.affiche) }}');"></div>
+        {% endif %}
+        <div class="ev-detail-banner-content row align-items-center g-4">
+            <div class="col-lg-5">
                 {% if event.affiche %}
-                    <img src="{{ asset('uploads/events/' ~ event.affiche) }}" class="img-fluid w-100" style="max-height: 420px; object-fit: cover;" alt="{{ event.titre }}">
+                    <img src="{{ asset('uploads/events/' ~ event.affiche) }}" class="img-fluid rounded-4 shadow-lg w-100" style="max-height: 310px; object-fit: cover;" alt="{{ event.titre }}">
                 {% else %}
-                    <div class="event-placeholder" style="height: 320px;">
-                        <i class="bi bi-calendar-event"></i>
+                    <div class="event-placeholder rounded-4" style="height: 260px;">
+                        <i class="bi bi-stars"></i>
                     </div>
                 {% endif %}
-                <div class="card-body p-4">
-                    <div class="d-flex flex-wrap gap-2 mb-3">
-                        <span class="badge bg-primary">{{ event.category.nom }}</span>
-                        <span class="badge {{ event.statut.badgeClass }}">{{ event.statut.label }}</span>
-                    </div>
-                    <h1 class="h2 fw-bold mb-3">{{ event.titre }}</h1>
-                    <div class="row g-3 text-secondary small mb-4">
-                        <div class="col-sm-6">
-                            <i class="bi bi-calendar3 text-primary me-2"></i>
-                            <strong>Date :</strong> {{ event.date|date('d/m/Y à H:i') }}
-                        </div>
-                        <div class="col-sm-6">
-                            <i class="bi bi-geo-alt text-primary me-2"></i>
-                            <strong>Lieu :</strong> {{ event.venue.nom }}, {{ event.venue.ville }}
-                        </div>
-                        <div class="col-12">
-                            <i class="bi bi-signpost-2 text-primary me-2"></i>
-                            <strong>Adresse :</strong> {{ event.venue.adresse }}
-                        </div>
-                    </div>
-                    <h5>À propos de l'événement</h5>
-                    <p class="text-muted mb-0" style="white-space: pre-line;">{{ event.description }}</p>
-
-                    {% if event.images|length > 0 %}
-                        <hr class="my-4">
-                        <h6>Galerie</h6>
-                        <div class="row g-2">
-                            {% for img in event.images %}
-                                <div class="col-4">
-                                    <img src="{{ asset('uploads/events/' ~ img) }}" class="img-fluid rounded" alt="{{ event.titre }}">
-                                </div>
-                            {% endfor %}
-                        </div>
-                    {% endif %}
+            </div>
+            <div class="col-lg-7">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="ev-hero-pill">{{ event.category.nom }}</span>
+                    <span class="badge rounded-pill {{ event.statut.badgeClass }} px-3 py-2">{{ event.statut.label }}</span>
                 </div>
+                <h1 class="display-6 fw-bold mb-3">{{ event.titre }}</h1>
+                <div class="row g-3 text-light small opacity-90">
+                    <div class="col-sm-6">
+                        <i class="bi bi-calendar3 text-warning me-2"></i>
+                        <strong>Date :</strong> {{ event.date|date('d/m/Y à H:i') }}
+                    </div>
+                    <div class="col-sm-6">
+                        <i class="bi bi-geo-alt-fill text-danger me-2"></i>
+                        <strong>Lieu :</strong> {{ event.venue.nom }} ({{ event.venue.ville }})
+                    </div>
+                    <div class="col-12">
+                        <i class="bi bi-signpost-2 text-info me-2"></i>
+                        <strong>Adresse :</strong> {{ event.venue.adresse }}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-7">
+            <div class="ev-card p-4 mb-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2"></i>Présentation de l'événement</h5>
+                <p class="text-muted mb-0 lh-lg" style="white-space: pre-line;">{{ event.description }}</p>
+
+                {% if event.images|length > 0 %}
+                    <hr class="my-4">
+                    <h6 class="fw-bold mb-3">Galerie photos</h6>
+                    <div class="row g-2">
+                        {% for img in event.images %}
+                            <div class="col-4">
+                                <img src="{{ asset('uploads/events/' ~ img) }}" class="img-fluid rounded-3 shadow-sm" alt="{{ event.titre }}">
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
             </div>
         </div>
 
         <div class="col-lg-5">
-            <div class="card border-0 shadow-sm">
-                <div class="card-header bg-white py-3">
-                    <h5 class="mb-0 fw-bold"><i class="bi bi-ticket-perforated me-2 text-primary"></i>Choisissez vos billets</h5>
-                </div>
-                <div class="card-body">
-                    {% if not event.statut.isReservable or event.isPast %}
-                        <div class="alert alert-warning mb-0">
-                            <i class="bi bi-exclamation-triangle me-2"></i>
-                            Les réservations ne sont plus disponibles pour cet événement.
-                        </div>
-                    {% elseif event.typeTickets|length == 0 %}
-                        <div class="alert alert-info mb-0">
-                            Aucun type de billet n'est configuré pour cet événement pour le moment.
-                        </div>
-                    {% else %}
-                        {% for typeTicket in event.typeTickets %}
-                            {% set restantes = typeTicket.calculerPlacesRestantes %}
-                            <div class="border rounded-3 p-3 mb-3 {{ restantes == 0 ? 'bg-light opacity-75' : '' }}">
-                                <div class="d-flex justify-content-between align-items-start mb-2">
-                                    <div>
-                                        <h6 class="fw-bold mb-1">{{ typeTicket.nom }}</h6>
-                                        <span class="badge bg-secondary-subtle text-dark">Zone : {{ typeTicket.zone.nom }}</span>
-                                    </div>
-                                    <div class="text-end">
-                                        <span class="fs-5 fw-bold text-primary">{{ typeTicket.prix }} TND</span>
-                                        <div class="small {{ restantes > 0 ? 'text-success' : 'text-danger' }}">
-                                            {{ restantes > 0 ? restantes ~ ' restante(s)' : 'Épuisé' }}
-                                        </div>
+            <div class="ev-card p-4 sticky-top" style="top: 84px;">
+                <h5 class="fw-bold mb-3"><i class="bi bi-ticket-perforated-fill me-2 text-primary"></i>Billetterie</h5>
+
+                {% if not event.statut.isReservable or event.isPast %}
+                    <div class="alert alert-warning border-0 rounded-3 mb-0">
+                        <i class="bi bi-exclamation-triangle me-2"></i>
+                        Les réservations sont clôturées pour cet événement.
+                    </div>
+                {% elseif event.typeTickets|length == 0 %}
+                    <div class="alert alert-info border-0 rounded-3 mb-0">
+                        Aucun tarif n'est encore configuré pour cet événement.
+                    </div>
+                {% else %}
+                    {% for typeTicket in event.typeTickets %}
+                        {% set restantes = typeTicket.calculerPlacesRestantes %}
+                        <div class="ev-ticket-option p-3 mb-3 {{ restantes == 0 ? 'bg-light opacity-75' : '' }}">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <div>
+                                    <h6 class="fw-bold mb-1">{{ typeTicket.nom }}</h6>
+                                    <span class="badge bg-light text-dark border">Zone : {{ typeTicket.zone.nom }}</span>
+                                </div>
+                                <div class="text-end">
+                                    <span class="fs-5 fw-bold text-primary">{{ typeTicket.prix }} TND</span>
+                                    <div class="small fw-medium {{ restantes > 0 ? 'text-success' : 'text-danger' }}">
+                                        {{ restantes > 0 ? restantes ~ ' restante(s)' : 'Épuisé' }}
                                     </div>
                                 </div>
-
-                                {% if restantes > 0 %}
-                                    <form action="{{ path('app_cart_add', {id: typeTicket.id}) }}" method="post" class="js-ajax-cart-form d-flex gap-2 mt-2">
-                                        <input type="hidden" name="_token" value="{{ csrf_token('cart_add_' ~ typeTicket.id) }}">
-                                        <input type="number" name="quantity" value="1" min="1" max="{{ restantes }}" class="form-control form-control-sm" style="width: 85px;">
-                                        <button type="submit" class="btn btn-primary btn-sm flex-grow-1">
-                                            <i class="bi bi-cart-plus me-1"></i>Ajouter au panier
-                                        </button>
-                                    </form>
-                                {% endif %}
                             </div>
-                        {% endfor %}
-                        <div class="d-grid mt-3">
-                            <a href="{{ path('app_cart_index') }}" class="btn btn-outline-primary">
-                                <i class="bi bi-cart3 me-1"></i>Aller au panier
-                            </a>
+
+                            {% if restantes > 0 %}
+                                <form action="{{ path('app_cart_add', {id: typeTicket.id}) }}" method="post" class="js-ajax-cart-form d-flex gap-2 mt-3">
+                                    <input type="hidden" name="_token" value="{{ csrf_token('cart_add_' ~ typeTicket.id) }}">
+                                    <input type="number" name="quantity" value="1" min="1" max="{{ restantes }}" class="form-control form-control-sm" style="width: 82px;">
+                                    <button type="submit" class="btn btn-ev-primary btn-sm rounded-pill flex-grow-1">
+                                        <i class="bi bi-bag-plus me-1"></i>Ajouter au panier
+                                    </button>
+                                </form>
+                            {% endif %}
                         </div>
-                    {% endif %}
-                </div>
+                    {% endfor %}
+                    <div class="d-grid mt-3">
+                        <a href="{{ path('app_cart_index') }}" class="btn btn-outline-primary rounded-pill">
+                            <i class="bi bi-bag-check me-1"></i>Voir mon panier &amp; commander
+                        </a>
+                    </div>
+                {% endif %}
             </div>
         </div>
     </div>

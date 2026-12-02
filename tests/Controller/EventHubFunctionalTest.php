@@ -18,11 +18,17 @@ class EventHubFunctionalTest extends WebTestCase
         $crawler = $client->request('GET', '/');
 
         $this->assertResponseIsSuccessful();
-        $this->assertSelectorTextContains('body', 'EventHub');
+        $this->assertSelectorTextContains('body', 'Eventis');
 
         $em = static::getContainer()->get(EntityManagerInterface::class);
-        $event = $em->getRepository(Event::class)->findOneBy([]);
-        $this->assertNotNull($event);
+        $events = $em->getRepository(Event::class)->findAll();
+        $this->assertNotEmpty($events);
+        $projectDir = static::getContainer()->getParameter('kernel.project_dir');
+        foreach ($events as $ev) {
+            $this->assertNotEmpty($ev->getAffiche(), 'Chaque événement doit avoir une affiche.');
+            $this->assertFileExists($projectDir . '/public/uploads/events/' . $ev->getAffiche());
+        }
+        $event = $events[0];
 
         $client->request('GET', '/evenement/' . $event->getId());
         $this->assertResponseIsSuccessful();
@@ -40,7 +46,7 @@ class EventHubFunctionalTest extends WebTestCase
         $this->assertResponseRedirects('/connexion');
 
         $em = static::getContainer()->get(EntityManagerInterface::class);
-        $clientUser = $em->getRepository(User::class)->findOneBy(['email' => 'ranim@eventhub.tn']);
+        $clientUser = $em->getRepository(User::class)->findOneBy(['email' => 'ranim@eventis.tn']);
         $this->assertNotNull($clientUser);
 
         $client->loginUser($clientUser);
@@ -55,7 +61,7 @@ class EventHubFunctionalTest extends WebTestCase
     {
         $client = static::createClient();
         $em = static::getContainer()->get(EntityManagerInterface::class);
-        $adminUser = $em->getRepository(User::class)->findOneBy(['email' => 'admin@eventhub.tn']);
+        $adminUser = $em->getRepository(User::class)->findOneBy(['email' => 'admin@eventis.tn']);
         $this->assertNotNull($adminUser);
 
         $client->loginUser($adminUser);
@@ -69,8 +75,8 @@ class EventHubFunctionalTest extends WebTestCase
         $client = static::createClient();
         $em = static::getContainer()->get(EntityManagerInterface::class);
 
-        $salma = $em->getRepository(User::class)->findOneBy(['email' => 'salma@eventhub.tn']);
-        $tassnim = $em->getRepository(User::class)->findOneBy(['email' => 'tassnim@eventhub.tn']);
+        $salma = $em->getRepository(User::class)->findOneBy(['email' => 'salma@eventis.tn']);
+        $tassnim = $em->getRepository(User::class)->findOneBy(['email' => 'tassnim@eventis.tn']);
         $this->assertNotNull($salma);
         $this->assertNotNull($tassnim);
 
@@ -87,7 +93,7 @@ class EventHubFunctionalTest extends WebTestCase
         $client = static::createClient();
         $em = static::getContainer()->get(EntityManagerInterface::class);
 
-        $salma = $em->getRepository(User::class)->findOneBy(['email' => 'salma@eventhub.tn']);
+        $salma = $em->getRepository(User::class)->findOneBy(['email' => 'salma@eventis.tn']);
         $this->assertNotNull($salma);
 
         /** @var TypeTicket|null $typeTicket */

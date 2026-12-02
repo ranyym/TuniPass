@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <style>
-        body { font-family: "DejaVu Sans", sans-serif; color: #1e293b; margin: 20px; }
-        .ticket-box { border: 2px solid #2563eb; border-radius: 10px; overflow: hidden; margin-bottom: 24px; page-break-inside: avoid; }
-        .header { background: #1e3a8a; color: #ffffff; padding: 14px 18px; }
+        body { font-family: "DejaVu Sans", sans-serif; color: #0f172a; margin: 20px; }
+        .ticket-box { border: 2px solid #4f46e5; border-radius: 10px; overflow: hidden; margin-bottom: 24px; page-break-inside: avoid; }
+        .header { background: #1e1b4b; color: #ffffff; padding: 14px 18px; }
         .header h2 { margin: 0; font-size: 18px; }
-        .header p { margin: 4px 0 0; font-size: 11px; color: #cbd5e1; }
+        .header p { margin: 4px 0 0; font-size: 11px; color: #c7d2fe; }
         .content { padding: 16px 18px; }
         table.info { width: 100%; border-collapse: collapse; }
         table.info td { vertical-align: top; }
@@ -24,7 +24,7 @@
     {% set typeTicket = entry.typeTicket %}
     <div class="ticket-box">
         <div class="header">
-            <h2>EventHub — {{ event.titre }}</h2>
+            <h2>Eventis — {{ event.titre }}</h2>
             <p>Commande {{ order.reference }} | Billet {{ ticket.numTicket }} | Place {{ ticket.numPlace }}</p>
         </div>
         <div class="content">
@@ -51,7 +51,7 @@
             </table>
         </div>
         <div class="footer">
-            Billet nominatif généré automatiquement par EventHub.
+            Billet nominatif généré automatiquement par Eventis.
         </div>
     </div>
 {% endfor %}

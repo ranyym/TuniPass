@@ -1,4 +1,4 @@
-# EventHub — Plateforme de gestion d'événements et de billetterie en ligne
+# Eventis — Plateforme de gestion d'événements et de billetterie en ligne
 
 Projet réalisé dans le cadre du module **Développement des applications sécurisées** (**TEK-UP**) par :
 - **Ranim Ferjaoui**
@@ -35,14 +35,13 @@ Projet réalisé dans le cadre du module **Développement des applications sécu
    ```bash
    symfony server:start
    ```
-   (ou `php -S 127.0.0.1:8000 -t public`)
 
 ## Comptes de démonstration (Fixtures)
-- **Administrateur** : `admin@eventhub.tn` / `Admin123!`
+- **Administrateur** : `admin@eventis.tn` / `Admin123!`
 - **Clients** :
-  - `ranim@eventhub.tn` / `Client123!`
-  - `tassnim@eventhub.tn` / `Client123!`
-  - `salma@eventhub.tn` / `Client123!`
+  - `ranim@eventis.tn` / `Client123!`
+  - `tassnim@eventis.tn` / `Client123!`
+  - `salma@eventis.tn` / `Client123!`
 
 ## Tests
 ```bash

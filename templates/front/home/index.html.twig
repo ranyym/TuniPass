@@ -1,65 +1,74 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Catalogue des événements — EventHub{% endblock %}
+{% block title %}Eventis — Billetterie &amp; Événements d'exception{% endblock %}
 
 {% block body %}
 <div class="container">
-    <div class="hero-banner p-4 p-md-5 mb-4 shadow-sm">
-        <div class="row align-items-center">
+    <section class="ev-hero mb-4">
+        <div class="row align-items-center g-4">
             <div class="col-lg-8">
-                <h1 class="display-5 fw-bold mb-2">Vivez vos événements en direct</h1>
-                <p class="lead mb-0 text-light opacity-75">
-                    Concerts, conférences, spectacles et formations. Réservez vos billets numérotés en ligne en toute sécurité.
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    <span class="ev-hero-pill"><i class="bi bi-shield-check text-success"></i>Paiement &amp; accès sécurisés</span>
+                    <span class="ev-hero-pill"><i class="bi bi-qr-code text-warning"></i>E-billets PDF instantanés</span>
+                </div>
+                <h1 class="display-5 fw-bold mb-3">Vivez l'émotion des plus beaux événements en direct</h1>
+                <p class="lead text-light opacity-75 mb-0">
+                    Concerts symphoniques, conférences tech, compétitions e-sport et masterclasses. Choisissez votre zone et réservez vos places numérotées en quelques secondes.
                 </p>
             </div>
-            <div class="col-lg-4 text-lg-end mt-3 mt-lg-0">
-                <span class="badge bg-light text-dark fs-6 px-3 py-2">
-                    <i class="bi bi-qr-code me-1 text-primary"></i>E-billets PDF instantanés
-                </span>
-            </div>
-        </div>
-    </div>
-
-    <div class="card shadow-sm border-0 mb-4">
-        <div class="card-body">
-            <form id="catalog-filter-form" action="{{ path('app_home') }}" method="get" class="row g-3 align-items-end">
-                <div class="col-md-3">
-                    <label for="filter-q" class="form-label small fw-semibold">Recherche</label>
-                    <input type="search" id="filter-q" name="q" value="{{ filters.q|default('') }}" class="form-control" placeholder="Titre, lieu, mot-clé...">
-                </div>
-                <div class="col-md-2">
-                    <label for="filter-category" class="form-label small fw-semibold">Catégorie</label>
-                    <select id="filter-category" name="category" class="form-select">
-                        <option value="">Toutes</option>
-                        {% for cat in categories %}
-                            <option value="{{ cat.id }}" {{ filters.category == cat.id ? 'selected' }}>{{ cat.nom }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <label for="filter-ville" class="form-label small fw-semibold">Ville</label>
-                    <select id="filter-ville" name="ville" class="form-select">
-                        <option value="">Toutes</option>
-                        {% for v in villes %}
-                            <option value="{{ v }}" {{ filters.ville == v ? 'selected' }}>{{ v }}</option>
-                        {% endfor %}
-                    </select>
-                </div>
-                <div class="col-md-2">
-                    <label for="filter-date" class="form-label small fw-semibold">Date</label>
-                    <input type="date" id="filter-date" name="date" value="{{ filters.date|default('') }}" class="form-control">
-                </div>
-                <div class="col-md-2">
-                    <label for="filter-price" class="form-label small fw-semibold">Prix max (TND)</label>
-                    <input type="number" step="1" min="0" id="filter-price" name="maxPrice" value="{{ filters.maxPrice|default('') }}" class="form-control" placeholder="Ex. 100">
-                </div>
-                <div class="col-md-1 d-grid">
-                    <a href="{{ path('app_home') }}" class="btn btn-outline-secondary" title="Réinitialiser">
-                        <i class="bi bi-arrow-counterclockwise"></i>
+            <div class="col-lg-4 text-lg-end">
+                <div class="d-inline-flex flex-column align-items-lg-end gap-2 bg-white bg-opacity-10 border border-white border-opacity-10 rounded-4 p-3">
+                    <span class="small text-uppercase text-white-50 fw-semibold">Billetterie officielle</span>
+                    <div class="fs-4 fw-bold text-white">{{ events.getTotalItemCount }} événement(s) à l'affiche</div>
+                    <a href="#catalog-results" class="btn btn-ev-primary btn-sm rounded-pill px-3">
+                        Explorer le catalogue <i class="bi bi-arrow-down ms-1"></i>
                     </a>
                 </div>
-            </form>
+            </div>
         </div>
+    </section>
+
+    <div class="ev-filter-card p-3 p-md-4 mb-5">
+        <form id="catalog-filter-form" action="{{ path('app_home') }}" method="get" class="row g-3 align-items-end">
+            <div class="col-lg-3 col-md-6">
+                <label for="filter-q" class="form-label small fw-semibold text-muted">Rechercher</label>
+                <div class="input-group">
+                    <span class="input-group-text bg-white border-end-0 text-muted"><i class="bi bi-search"></i></span>
+                    <input type="search" id="filter-q" name="q" value="{{ filters.q|default('') }}" class="form-control border-start-0" placeholder="Artiste, événement, lieu...">
+                </div>
+            </div>
+            <div class="col-lg-2 col-md-6">
+                <label for="filter-category" class="form-label small fw-semibold text-muted">Catégorie</label>
+                <select id="filter-category" name="category" class="form-select">
+                    <option value="">Toutes</option>
+                    {% for cat in categories %}
+                        <option value="{{ cat.id }}" {{ filters.category == cat.id ? 'selected' }}>{{ cat.nom }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <label for="filter-ville" class="form-label small fw-semibold text-muted">Ville</label>
+                <select id="filter-ville" name="ville" class="form-select">
+                    <option value="">Toutes</option>
+                    {% for v in villes %}
+                        <option value="{{ v }}" {{ filters.ville == v ? 'selected' }}>{{ v }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+            <div class="col-lg-2 col-md-4">
+                <label for="filter-date" class="form-label small fw-semibold text-muted">Date</label>
+                <input type="date" id="filter-date" name="date" value="{{ filters.date|default('') }}" class="form-control">
+            </div>
+            <div class="col-lg-2 col-md-3">
+                <label for="filter-price" class="form-label small fw-semibold text-muted">Budget max (TND)</label>
+                <input type="number" step="1" min="0" id="filter-price" name="maxPrice" value="{{ filters.maxPrice|default('') }}" class="form-control" placeholder="Ex. 100">
+            </div>
+            <div class="col-lg-1 col-md-1 d-grid">
+                <a href="{{ path('app_home') }}" class="btn btn-light border rounded-3 py-2" title="Réinitialiser les filtres">
+                    <i class="bi bi-arrow-counterclockwise"></i>
+                </a>
+            </div>
+        </form>
     </div>
 
     <div id="catalog-results">
