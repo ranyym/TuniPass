@@ -43,6 +43,22 @@ $(function () {
             }, 350);
         });
 
+        $(document).on('click', '.js-quick-filter', function (e) {
+            e.preventDefault();
+            const href = $(this).attr('href');
+            $('.js-quick-filter').removeClass('active');
+            $(this).addClass('active');
+
+            const parsed = new URL(href, window.location.origin);
+            $('#filter-q').val(parsed.searchParams.get('q') || '');
+            $('#filter-category').val(parsed.searchParams.get('category') || '');
+            $('#filter-ville').val(parsed.searchParams.get('ville') || '');
+            $('#filter-date').val(parsed.searchParams.get('date') || '');
+            $('#filter-price').val(parsed.searchParams.get('maxPrice') || '');
+
+            fetchCatalog(href);
+        });
+
         $(document).on('click', '#catalog-results .pagination a', function (e) {
             e.preventDefault();
             const href = $(this).attr('href');

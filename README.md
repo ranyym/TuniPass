@@ -1,4 +1,4 @@
-# Eventis — Plateforme de gestion d'événements et de billetterie en ligne
+# TuniPass — Plateforme de gestion d'événements et de billetterie en ligne
 
 Projet réalisé dans le cadre du module **Développement des applications sécurisées** (**TEK-UP**) par :
 - **Ranim Ferjaoui**
@@ -37,11 +37,11 @@ Projet réalisé dans le cadre du module **Développement des applications sécu
    ```
 
 ## Comptes de démonstration (Fixtures)
-- **Administrateur** : `admin@eventis.tn` / `Admin123!`
+- **Administrateur** : `admin@TuniPass.tn` / `Admin123!`
 - **Clients** :
-  - `ranim@eventis.tn` / `Client123!`
-  - `tassnim@eventis.tn` / `Client123!`
-  - `salma@eventis.tn` / `Client123!`
+  - `ranim@TuniPass.tn` / `Client123!`
+  - `tassnim@TuniPass.tn` / `Client123!`
+  - `salma@TuniPass.tn` / `Client123!`
 
 ## Tests
 ```bash

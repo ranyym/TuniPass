@@ -4,23 +4,24 @@
     <meta charset="UTF-8">
     <style>
         body { font-family: "DejaVu Sans", sans-serif; color: #0f172a; margin: 24px; }
-        .ticket-box { border: 2px solid #4f46e5; border-radius: 10px; overflow: hidden; }
-        .header { background: #1e1b4b; color: #ffffff; padding: 18px 22px; }
+        .ticket-box { border: 2px solid #081226; border-top: 6px solid #d92638; border-radius: 10px; overflow: hidden; }
+        .header { background: #081226; color: #ffffff; padding: 18px 22px; }
         .header h1 { margin: 0; font-size: 20px; }
-        .header p { margin: 4px 0 0; font-size: 12px; color: #c7d2fe; }
+        .header .gold { color: #f59e0b; }
+        .header p { margin: 4px 0 0; font-size: 12px; color: #cbd5e1; }
         .content { padding: 20px 22px; }
         table.info { width: 100%; border-collapse: collapse; }
         table.info td { vertical-align: top; padding: 6px 0; font-size: 13px; }
         .label { color: #64748b; font-size: 11px; text-transform: uppercase; }
         .value { font-weight: bold; font-size: 14px; margin-bottom: 10px; }
         .qr-cell { width: 170px; text-align: center; border-left: 1px dashed #cbd5e1; padding-left: 16px; }
-        .footer { background: #f8fafc; padding: 10px 22px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; }
+        .footer { background: #f9f7f3; padding: 10px 22px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; }
     </style>
 </head>
 <body>
 <div class="ticket-box">
     <div class="header">
-        <h1>Eventis — E-Billet Officiel</h1>
+        <h1>Tuni<span class="gold">Pass</span> — E-Billet Officiel</h1>
         <p>Commande {{ order.reference }} | Billet {{ ticket.numTicket }}</p>
     </div>
     <div class="content">
@@ -53,7 +54,7 @@
         </table>
     </div>
     <div class="footer">
-        Présentez ce billet (imprimé ou sur smartphone) à l'entrée de l'événement. Chaque QR code est unique.
+        Présentez ce billet (imprimé ou sur smartphone) à l'entrée de l'événement. TuniPass Tunisie — QR Code unique.
     </div>
 </div>
 </body>

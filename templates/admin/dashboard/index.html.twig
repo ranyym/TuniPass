@@ -1,14 +1,14 @@
 {% extends 'admin/layout.html.twig' %}
 
-{% block title %}Dashboard — Eventis Admin{% endblock %}
+{% block title %}Dashboard — TuniPass Admin{% endblock %}
 
 {% block admin_body %}
 <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
         <h1 class="h3 fw-bold mb-0">Tableau de bord &amp; Statistiques</h1>
-        <p class="text-muted small mb-0">Vue d'ensemble des ventes, remplissage et activité Eventis</p>
+        <p class="text-muted small mb-0">Vue d'ensemble des ventes, remplissage et activité TuniPass</p>
     </div>
-    <a href="{{ path('admin_event_new') }}" class="btn btn-ev-primary btn-sm rounded-pill px-3">
+    <a href="{{ path('admin_event_new') }}" class="btn btn-tp-primary btn-sm rounded-pill px-3">
         <i class="bi bi-plus-lg me-1"></i>Nouvel événement
     </a>
 </div>
@@ -21,7 +21,7 @@
                     <div class="small text-muted fw-semibold">Chiffre d'affaires</div>
                     <div class="fs-4 fw-bold mt-1">{{ totalRevenue|number_format(2, '.', ' ') }} TND</div>
                 </div>
-                <div class="kpi-icon bg-primary-subtle text-primary"><i class="bi bi-currency-exchange"></i></div>
+                <div class="kpi-icon bg-danger-subtle text-danger"><i class="bi bi-currency-exchange"></i></div>
             </div>
         </div>
     </div>
@@ -62,7 +62,7 @@
 
 <div class="row g-4 mb-4">
     <div class="col-lg-6">
-        <div class="ev-card h-100 overflow-hidden">
+        <div class="tp-card h-100 overflow-hidden">
             <div class="card-header bg-white fw-bold py-3 px-4 border-bottom">Billets vendus par catégorie</div>
             <div class="card-body p-4">
                 <canvas id="chartCategory" height="200"></canvas>
@@ -70,7 +70,7 @@
         </div>
     </div>
     <div class="col-lg-6">
-        <div class="ev-card h-100 overflow-hidden">
+        <div class="tp-card h-100 overflow-hidden">
             <div class="card-header bg-white fw-bold py-3 px-4 border-bottom">Chiffre d'affaires par mois (TND)</div>
             <div class="card-body p-4">
                 <canvas id="chartRevenue" height="200"></canvas>
@@ -81,7 +81,7 @@
 
 <div class="row g-4">
     <div class="col-lg-7">
-        <div class="ev-card h-100 overflow-hidden">
+        <div class="tp-card h-100 overflow-hidden">
             <div class="card-header bg-white fw-bold py-3 px-4 border-bottom">Événements populaires &amp; taux de remplissage</div>
             <div class="table-responsive">
                 <table class="table align-middle mb-0">
@@ -99,7 +99,7 @@
                             <td>{{ item.vendus }} / {{ item.capacite }}</td>
                             <td style="width: 180px;">
                                 <div class="progress" style="height: 18px;">
-                                    <div class="progress-bar bg-primary" style="width: {{ item.taux }}%;">
+                                    <div class="progress-bar bg-danger" style="width: {{ item.taux }}%;">
                                         {{ item.taux }}%
                                     </div>
                                 </div>
@@ -115,7 +115,7 @@
     </div>
 
     <div class="col-lg-5">
-        <div class="ev-card h-100 overflow-hidden">
+        <div class="tp-card h-100 overflow-hidden">
             <div class="card-header bg-white fw-bold py-3 px-4 border-bottom">Répartition des commandes par statut</div>
             <div class="card-body p-4">
                 <canvas id="chartStatus" height="220"></canvas>
@@ -136,7 +136,7 @@ document.addEventListener('DOMContentLoaded', function () {
             datasets: [{
                 label: 'Billets vendus',
                 data: catData.map(item => item.billetsVendus),
-                backgroundColor: '#4f46e5',
+                backgroundColor: '#d92638',
                 borderRadius: 8
             }]
         },
@@ -151,8 +151,8 @@ document.addEventListener('DOMContentLoaded', function () {
             datasets: [{
                 label: 'Chiffre d\'affaires (TND)',
                 data: revData.map(item => item.chiffreAffaires),
-                borderColor: '#4f46e5',
-                backgroundColor: 'rgba(79, 70, 229, 0.12)',
+                borderColor: '#0284c7',
+                backgroundColor: 'rgba(2, 132, 199, 0.14)',
                 fill: true,
                 tension: 0.35
             }]
@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', function () {
             labels: statusData.map(item => item.label),
             datasets: [{
                 data: statusData.map(item => item.count),
-                backgroundColor: ['#f59e0b', '#10b981', '#f43f5e', '#64748b', '#0ea5e9']
+                backgroundColor: ['#f59e0b', '#10b981', '#d92638', '#64748b', '#0284c7']
             }]
         },
         options: { responsive: true }

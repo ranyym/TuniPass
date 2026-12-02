@@ -4,17 +4,18 @@
     <meta charset="UTF-8">
     <style>
         body { font-family: "DejaVu Sans", sans-serif; color: #0f172a; margin: 20px; }
-        .ticket-box { border: 2px solid #4f46e5; border-radius: 10px; overflow: hidden; margin-bottom: 24px; page-break-inside: avoid; }
-        .header { background: #1e1b4b; color: #ffffff; padding: 14px 18px; }
+        .ticket-box { border: 2px solid #081226; border-top: 6px solid #d92638; border-radius: 10px; overflow: hidden; margin-bottom: 24px; page-break-inside: avoid; }
+        .header { background: #081226; color: #ffffff; padding: 14px 18px; }
         .header h2 { margin: 0; font-size: 18px; }
-        .header p { margin: 4px 0 0; font-size: 11px; color: #c7d2fe; }
+        .header .gold { color: #f59e0b; }
+        .header p { margin: 4px 0 0; font-size: 11px; color: #cbd5e1; }
         .content { padding: 16px 18px; }
         table.info { width: 100%; border-collapse: collapse; }
         table.info td { vertical-align: top; }
         .label { color: #64748b; font-size: 10px; text-transform: uppercase; }
         .value { font-weight: bold; font-size: 13px; margin-bottom: 8px; }
         .qr-cell { width: 155px; text-align: center; border-left: 1px dashed #cbd5e1; padding-left: 14px; }
-        .footer { background: #f8fafc; padding: 8px 18px; font-size: 10px; color: #64748b; border-top: 1px solid #e2e8f0; }
+        .footer { background: #f9f7f3; padding: 8px 18px; font-size: 10px; color: #64748b; border-top: 1px solid #e2e8f0; }
     </style>
 </head>
 <body>
@@ -24,7 +25,7 @@
     {% set typeTicket = entry.typeTicket %}
     <div class="ticket-box">
         <div class="header">
-            <h2>Eventis — {{ event.titre }}</h2>
+            <h2>Tuni<span class="gold">Pass</span> — {{ event.titre }}</h2>
             <p>Commande {{ order.reference }} | Billet {{ ticket.numTicket }} | Place {{ ticket.numPlace }}</p>
         </div>
         <div class="content">
@@ -51,7 +52,7 @@
             </table>
         </div>
         <div class="footer">
-            Billet nominatif généré automatiquement par Eventis.
+            Billet nominatif généré automatiquement par TuniPass Tunisie.
         </div>
     </div>
 {% endfor %}

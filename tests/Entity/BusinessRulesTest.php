@@ -34,7 +34,7 @@ class BusinessRulesTest extends TestCase
         $this->assertFalse($typeTicket->verifierDisponibilite(0));
     }
 
-    public function testCancelledOrFinishedEventIsNotReservable(): void
+    public function testCancelledOrFinishedTuniPassNotReservable(): void
     {
         $event = (new Event())
             ->setTitre('Concert Annulé')

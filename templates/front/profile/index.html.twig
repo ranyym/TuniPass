@@ -1,14 +1,14 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mon profil — Eventis{% endblock %}
+{% block title %}Mon profil — TuniPass{% endblock %}
 
 {% block body %}
 <div class="container">
     <div class="row justify-content-center">
         <div class="col-lg-7">
-            <div class="ev-card overflow-hidden">
+            <div class="tp-card overflow-hidden">
                 <div class="card-header bg-white py-3 px-4 border-bottom">
-                    <h4 class="mb-0 fw-bold"><i class="bi bi-person-circle me-2 text-primary"></i>Mon profil</h4>
+                    <h4 class="mb-0 fw-bold"><i class="bi bi-person-circle me-2 text-danger"></i>Mon profil</h4>
                 </div>
                 <div class="card-body p-4">
                     {{ form_start(form) }}
@@ -23,7 +23,7 @@
                     </div>
                     <div class="mt-4 d-flex justify-content-between">
                         <a href="{{ path('app_order_index') }}" class="btn btn-outline-secondary rounded-pill px-4">Mes commandes</a>
-                        <button type="submit" class="btn btn-ev-primary rounded-pill px-4">Enregistrer les modifications</button>
+                        <button type="submit" class="btn btn-tp-primary rounded-pill px-4">Enregistrer les modifications</button>
                     </div>
                     {{ form_end(form) }}
                 </div>

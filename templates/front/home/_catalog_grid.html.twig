@@ -1,9 +1,9 @@
 {% if events|length == 0 %}
-    <div class="ev-card text-center py-5 px-3">
+    <div class="tp-card text-center py-5 px-3">
         <i class="bi bi-calendar-x display-4 text-muted"></i>
         <h4 class="mt-3 fw-bold">Aucun événement ne correspond à votre recherche</h4>
-        <p class="text-muted mb-3">Modifiez ou réinitialisez les filtres pour découvrir toute la programmation.</p>
-        <a href="{{ path('app_home') }}" class="btn btn-ev-primary rounded-pill px-4">Afficher tous les événements</a>
+        <p class="text-muted mb-3">Modifiez ou réinitialisez les filtres pour découvrir toute la programmation TuniPass.</p>
+        <a href="{{ path('app_home') }}" class="btn btn-tp-primary rounded-pill px-4">Afficher tous les événements</a>
     </div>
 {% else %}
     <div class="row g-4">
@@ -15,7 +15,7 @@
                             <img src="{{ asset('uploads/events/' ~ event.affiche) }}" class="event-card-img" alt="{{ event.titre }}">
                         {% else %}
                             <div class="event-placeholder">
-                                <i class="bi bi-stars"></i>
+                                <i class="bi bi-ticket-perforated-fill"></i>
                             </div>
                         {% endif %}
                         <div class="event-card-overlay"></div>
@@ -24,18 +24,19 @@
                             <span class="month">{{ event.date|date('M') }}</span>
                         </div>
                         <span class="event-cat-badge">{{ event.category.nom }}</span>
+                        <span class="event-city-tag"><i class="bi bi-geo-alt-fill text-warning me-1"></i>{{ event.venue.ville }}</span>
                     </a>
 
                     <div class="card-body p-4 d-flex flex-column">
                         <div class="d-flex justify-content-between align-items-center mb-2">
                             <span class="small text-muted fw-medium">
-                                <i class="bi bi-clock me-1 text-primary"></i>{{ event.date|date('H:i') }}
+                                <i class="bi bi-clock me-1 text-danger"></i>{{ event.date|date('d/m/Y · H:i') }}
                             </span>
                             <span class="badge rounded-pill {{ event.statut.badgeClass }}">{{ event.statut.label }}</span>
                         </div>
 
                         <h5 class="card-title fw-bold mb-2">
-                            <a href="{{ path('app_event_show', {id: event.id}) }}" class="text-decoration-none text-dark stretched-link-alt">
+                            <a href="{{ path('app_event_show', {id: event.id}) }}" class="text-decoration-none text-dark">
                                 {{ event.titre }}
                             </a>
                         </h5>
@@ -46,8 +47,8 @@
 
                         <div class="mt-auto">
                             <div class="small text-secondary mb-2">
-                                <i class="bi bi-geo-alt-fill text-danger me-1"></i>
-                                <span class="fw-medium">{{ event.venue.nom }}</span> &middot; {{ event.venue.ville }}
+                                <i class="bi bi-building text-primary me-1"></i>
+                                <span class="fw-medium">{{ event.venue.nom }}</span>
                             </div>
 
                             {% set total = event.totalPlaces %}
@@ -58,7 +59,7 @@
                             </div>
                             <div class="progress mb-3" style="height: 5px;">
                                 {% set pctRestant = total > 0 ? ((restantes / total) * 100)|round : 0 %}
-                                <div class="progress-bar bg-primary" style="width: {{ pctRestant }}%;"></div>
+                                <div class="progress-bar bg-danger" style="width: {{ pctRestant }}%;"></div>
                             </div>
 
                             <div class="d-flex justify-content-between align-items-center pt-3 border-top">
@@ -66,12 +67,12 @@
                                     {% set minPrix = event.minPrix %}
                                     {% if minPrix is not null %}
                                         <span class="text-muted small d-block" style="line-height:1;">À partir de</span>
-                                        <span class="fw-bold text-primary fs-5">{{ minPrix }} TND</span>
+                                        <span class="fw-bold text-dark fs-5">{{ minPrix }} <small class="text-danger fs-6">TND</small></span>
                                     {% else %}
                                         <span class="text-muted small">Tarifs à venir</span>
                                     {% endif %}
                                 </div>
-                                <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-ev-primary btn-sm rounded-pill px-3 py-2">
+                                <a href="{{ path('app_event_show', {id: event.id}) }}" class="btn btn-tp-primary btn-sm rounded-pill px-3 py-2">
                                     Réserver <i class="bi bi-arrow-right ms-1"></i>
                                 </a>
                             </div>

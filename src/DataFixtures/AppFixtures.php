@@ -26,7 +26,7 @@ class AppFixtures extends Fixture
     public function load(ObjectManager $manager): void
     {
         $admin = (new User())
-            ->setEmail('admin@eventis.tn')
+            ->setEmail('admin@TuniPass.tn')
             ->setNom('Ferjaoui')
             ->setPrenom('Ranim')
             ->setTelephone('+216 20 100 200')
@@ -35,7 +35,7 @@ class AppFixtures extends Fixture
         $manager->persist($admin);
 
         $client1 = (new User())
-            ->setEmail('ranim@eventis.tn')
+            ->setEmail('ranim@TuniPass.tn')
             ->setNom('Ferjaoui')
             ->setPrenom('Ranim')
             ->setTelephone('+216 21 111 111')
@@ -44,7 +44,7 @@ class AppFixtures extends Fixture
         $manager->persist($client1);
 
         $client2 = (new User())
-            ->setEmail('tassnim@eventis.tn')
+            ->setEmail('tassnim@TuniPass.tn')
             ->setNom('Bes Laroussy')
             ->setPrenom('Tassnim')
             ->setTelephone('+216 22 222 222')
@@ -53,7 +53,7 @@ class AppFixtures extends Fixture
         $manager->persist($client2);
 
         $client3 = (new User())
-            ->setEmail('salma@eventis.tn')
+            ->setEmail('salma@TuniPass.tn')
             ->setNom('Be Youssef')
             ->setPrenom('Salma')
             ->setTelephone('+216 23 333 333')

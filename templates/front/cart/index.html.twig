@@ -1,11 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mon panier — Eventis{% endblock %}
+{% block title %}Mon panier — TuniPass{% endblock %}
 
 {% block body %}
 <div class="container">
     <div class="d-flex justify-content-between align-items-center mb-4">
-        <h1 class="h3 fw-bold mb-0"><i class="bi bi-bag-fill me-2 text-primary"></i>Mon panier</h1>
+        <h1 class="h3 fw-bold mb-0"><i class="bi bi-bag-fill me-2 text-danger"></i>Mon panier</h1>
         {% if items|length > 0 %}
             <form action="{{ path('app_cart_clear') }}" method="post">
                 <input type="hidden" name="_token" value="{{ csrf_token('cart_clear') }}">
@@ -17,16 +17,16 @@
     </div>
 
     {% if items|length == 0 %}
-        <div class="ev-card text-center py-5 px-3">
+        <div class="tp-card text-center py-5 px-3">
             <i class="bi bi-bag-x display-3 text-muted"></i>
             <h4 class="mt-3 fw-bold">Votre panier est vide</h4>
-            <p class="text-muted">Explorez notre sélection d'événements pour réserver vos billets.</p>
-            <a href="{{ path('app_home') }}" class="btn btn-ev-primary rounded-pill px-4">Découvrir les événements</a>
+            <p class="text-muted">Explorez notre sélection d'événements en Tunisie pour réserver vos billets.</p>
+            <a href="{{ path('app_home') }}" class="btn btn-tp-primary rounded-pill px-4">Découvrir les événements</a>
         </div>
     {% else %}
         <div class="row g-4">
             <div class="col-lg-8">
-                <div class="ev-card overflow-hidden">
+                <div class="tp-card overflow-hidden">
                     <div class="table-responsive">
                         <table class="table align-middle mb-0">
                             <thead class="table-light">
@@ -77,7 +77,7 @@
             </div>
 
             <div class="col-lg-4">
-                <div class="ev-card p-4">
+                <div class="tp-card p-4">
                     <h5 class="fw-bold mb-3">Récapitulatif</h5>
                     <div class="d-flex justify-content-between mb-2">
                         <span class="text-muted">Nombre de billets</span>
@@ -86,13 +86,13 @@
                     <hr>
                     <div class="d-flex justify-content-between mb-4">
                         <span class="fw-bold fs-5">Total</span>
-                        <span class="fw-bold fs-5 text-primary">{{ total|number_format(2, '.', ' ') }} TND</span>
+                        <span class="fw-bold fs-5 text-danger">{{ total|number_format(2, '.', ' ') }} TND</span>
                     </div>
 
                     {% if is_granted('ROLE_CLIENT') %}
                         <form action="{{ path('app_order_checkout') }}" method="post" class="d-grid">
                             <input type="hidden" name="_token" value="{{ csrf_token('order_checkout') }}">
-                            <button type="submit" class="btn btn-ev-primary btn-lg rounded-pill">
+                            <button type="submit" class="btn btn-tp-primary btn-lg rounded-pill">
                                 <i class="bi bi-check2-circle me-1"></i>Confirmer la commande
                             </button>
                         </form>
@@ -101,8 +101,8 @@
                             Connectez-vous pour finaliser votre réservation et recevoir vos billets PDF.
                         </div>
                         <div class="d-grid gap-2">
-                            <a href="{{ path('app_login') }}" class="btn btn-ev-primary rounded-pill">Se connecter</a>
-                            <a href="{{ path('app_register') }}" class="btn btn-outline-primary rounded-pill">Créer un compte</a>
+                            <a href="{{ path('app_login') }}" class="btn btn-tp-primary rounded-pill">Se connecter</a>
+                            <a href="{{ path('app_register') }}" class="btn btn-outline-dark rounded-pill">Créer un compte</a>
                         </div>
                     {% endif %}
                 </div>

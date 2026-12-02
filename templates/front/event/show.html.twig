@@ -1,6 +1,6 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ event.titre }} — Eventis{% endblock %}
+{% block title %}{{ event.titre }} — TuniPass{% endblock %}
 
 {% block body %}
 <div class="container">
@@ -12,23 +12,23 @@
         </ol>
     </nav>
 
-    <div class="ev-detail-banner p-4 p-md-5 mb-4">
+    <div class="tp-detail-banner p-4 p-md-5 mb-4">
         {% if event.affiche %}
-            <div class="ev-detail-banner-bg" style="background-image: url('{{ asset('uploads/events/' ~ event.affiche) }}');"></div>
+            <div class="tp-detail-banner-bg" style="background-image: url('{{ asset('uploads/events/' ~ event.affiche) }}');"></div>
         {% endif %}
-        <div class="ev-detail-banner-content row align-items-center g-4">
+        <div class="tp-detail-banner-content row align-items-center g-4">
             <div class="col-lg-5">
                 {% if event.affiche %}
                     <img src="{{ asset('uploads/events/' ~ event.affiche) }}" class="img-fluid rounded-4 shadow-lg w-100" style="max-height: 310px; object-fit: cover;" alt="{{ event.titre }}">
                 {% else %}
                     <div class="event-placeholder rounded-4" style="height: 260px;">
-                        <i class="bi bi-stars"></i>
+                        <i class="bi bi-ticket-perforated-fill"></i>
                     </div>
                 {% endif %}
             </div>
             <div class="col-lg-7">
                 <div class="d-flex flex-wrap gap-2 mb-3">
-                    <span class="ev-hero-pill">{{ event.category.nom }}</span>
+                    <span class="tp-hero-pill">{{ event.category.nom }}</span>
                     <span class="badge rounded-pill {{ event.statut.badgeClass }} px-3 py-2">{{ event.statut.label }}</span>
                 </div>
                 <h1 class="display-6 fw-bold mb-3">{{ event.titre }}</h1>
@@ -52,8 +52,8 @@
 
     <div class="row g-4">
         <div class="col-lg-7">
-            <div class="ev-card p-4 mb-4">
-                <h5 class="fw-bold mb-3"><i class="bi bi-info-circle text-primary me-2"></i>Présentation de l'événement</h5>
+            <div class="tp-card p-4 mb-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-info-circle text-danger me-2"></i>Présentation de l'événement</h5>
                 <p class="text-muted mb-0 lh-lg" style="white-space: pre-line;">{{ event.description }}</p>
 
                 {% if event.images|length > 0 %}
@@ -71,8 +71,8 @@
         </div>
 
         <div class="col-lg-5">
-            <div class="ev-card p-4 sticky-top" style="top: 84px;">
-                <h5 class="fw-bold mb-3"><i class="bi bi-ticket-perforated-fill me-2 text-primary"></i>Billetterie</h5>
+            <div class="tp-card p-4 sticky-top" style="top: 84px;">
+                <h5 class="fw-bold mb-3"><i class="bi bi-ticket-perforated-fill me-2 text-danger"></i>Billetterie</h5>
 
                 {% if not event.statut.isReservable or event.isPast %}
                     <div class="alert alert-warning border-0 rounded-3 mb-0">
@@ -86,14 +86,14 @@
                 {% else %}
                     {% for typeTicket in event.typeTickets %}
                         {% set restantes = typeTicket.calculerPlacesRestantes %}
-                        <div class="ev-ticket-option p-3 mb-3 {{ restantes == 0 ? 'bg-light opacity-75' : '' }}">
+                        <div class="tp-ticket-option p-3 mb-3 {{ restantes == 0 ? 'bg-light opacity-75' : '' }}">
                             <div class="d-flex justify-content-between align-items-start mb-2">
                                 <div>
                                     <h6 class="fw-bold mb-1">{{ typeTicket.nom }}</h6>
                                     <span class="badge bg-light text-dark border">Zone : {{ typeTicket.zone.nom }}</span>
                                 </div>
                                 <div class="text-end">
-                                    <span class="fs-5 fw-bold text-primary">{{ typeTicket.prix }} TND</span>
+                                    <span class="fs-5 fw-bold text-dark">{{ typeTicket.prix }} <small class="text-danger">TND</small></span>
                                     <div class="small fw-medium {{ restantes > 0 ? 'text-success' : 'text-danger' }}">
                                         {{ restantes > 0 ? restantes ~ ' restante(s)' : 'Épuisé' }}
                                     </div>
@@ -104,7 +104,7 @@
                                 <form action="{{ path('app_cart_add', {id: typeTicket.id}) }}" method="post" class="js-ajax-cart-form d-flex gap-2 mt-3">
                                     <input type="hidden" name="_token" value="{{ csrf_token('cart_add_' ~ typeTicket.id) }}">
                                     <input type="number" name="quantity" value="1" min="1" max="{{ restantes }}" class="form-control form-control-sm" style="width: 82px;">
-                                    <button type="submit" class="btn btn-ev-primary btn-sm rounded-pill flex-grow-1">
+                                    <button type="submit" class="btn btn-tp-primary btn-sm rounded-pill flex-grow-1">
                                         <i class="bi bi-bag-plus me-1"></i>Ajouter au panier
                                     </button>
                                 </form>
@@ -112,7 +112,7 @@
                         </div>
                     {% endfor %}
                     <div class="d-grid mt-3">
-                        <a href="{{ path('app_cart_index') }}" class="btn btn-outline-primary rounded-pill">
+                        <a href="{{ path('app_cart_index') }}" class="btn btn-tp-navy rounded-pill">
                             <i class="bi bi-bag-check me-1"></i>Voir mon panier &amp; commander
                         </a>
                     </div>
