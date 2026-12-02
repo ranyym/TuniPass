@@ -2,6 +2,8 @@
 
 {% block title %}Inscription — TuniPass{% endblock %}
 
+{% block navbar %}{% endblock %}
+
 {% block body %}
 <div class="container py-3">
     <div class="row justify-content-center">
@@ -28,6 +30,9 @@
                 </div>
                 <div class="text-center small text-muted">
                     Déjà inscrit ? <a href="{{ path('app_login') }}" class="fw-semibold text-decoration-none text-danger">Se connecter</a>
+                </div>
+                <div class="text-center mt-3">
+                    <a href="{{ path('app_home') }}" class="small text-muted text-decoration-none"><i class="bi bi-arrow-left me-1"></i>Retour au catalogue</a>
                 </div>
                 {{ form_end(registrationForm) }}
             </div>

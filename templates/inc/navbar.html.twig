@@ -1,0 +1,65 @@
+<nav class="navbar navbar-expand-lg navbar-dark tp-navbar sticky-top py-2">
+    <div class="container">
+        <a class="navbar-brand fw-bold d-flex align-items-center gap-2" href="{{ path('app_home') }}">
+            <span class="tp-brand-mark"><i class="bi bi-ticket-perforated-fill"></i></span>
+            <span class="fs-5">Tuni<span class="tp-gold-text">Pass</span></span>
+        </a>
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto ms-lg-3 mb-2 mb-lg-0 gap-1">
+                <li class="nav-item">
+                    <a class="nav-link {{ app.request.attributes.get('_route') == 'app_home' ? 'active' }}" href="{{ path('app_home') }}">
+                        <i class="bi bi-compass me-1"></i>Découvrir
+                    </a>
+                </li>
+                {% if is_granted('ROLE_CLIENT') %}
+                    <li class="nav-item">
+                        <a class="nav-link {{ app.request.attributes.get('_route') starts with 'app_order' ? 'active' }}" href="{{ path('app_order_index') }}">
+                            <i class="bi bi-ticket-detailed me-1"></i>Mes billets
+                        </a>
+                    </li>
+                {% endif %}
+                {% if is_granted('ROLE_ADMIN') %}
+                    <li class="nav-item">
+                        <a class="nav-link text-warning" href="{{ path('admin_dashboard') }}">
+                            <i class="bi bi-speedometer2 me-1"></i>Administration
+                        </a>
+                    </li>
+                {% endif %}
+            </ul>
+            <ul class="navbar-nav ms-auto align-items-lg-center gap-2">
+                <li class="nav-item">
+                    <a class="btn btn-outline-light btn-sm rounded-pill px-3 d-inline-flex align-items-center gap-2" href="{{ path('app_cart_index') }}">
+                        <i class="bi bi-bag"></i>
+                        <span>Panier</span>
+                        <span id="nav-cart-badge" class="badge rounded-pill bg-danger">{{ cart_count() }}</span>
+                    </a>
+                </li>
+                {% if app.user %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center gap-2" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-person-circle fs-5"></i>
+                            <span>{{ app.user.prenom ~ ' ' ~ app.user.nom }}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0 rounded-3 mt-2">
+                            <li class="px-3 py-2 border-bottom small text-muted">{{ app.user.email }}</li>
+                            <li><a class="dropdown-item py-2" href="{{ path('app_profile') }}"><i class="bi bi-person me-2"></i>Mon profil</a></li>
+                            <li><a class="dropdown-item py-2" href="{{ path('app_order_index') }}"><i class="bi bi-receipt me-2"></i>Mes commandes</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item py-2 text-danger" href="{{ path('app_logout') }}"><i class="bi bi-box-arrow-right me-2"></i>Déconnexion</a></li>
+                        </ul>
+                    </li>
+                {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{{ path('app_login') }}">Connexion</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-tp-primary btn-sm rounded-pill px-3" href="{{ path('app_register') }}">Créer un compte</a>
+                    </li>
+                {% endif %}
+            </ul>
+        </div>
+    </div>
+</nav>

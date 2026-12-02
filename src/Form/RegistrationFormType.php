@@ -53,7 +53,7 @@ class RegistrationFormType extends AbstractType
                     new Length(
                         min: 8,
                         max: 4096,
-                        minMessage: 'Votre mot de passe doit contenir au moins {{ limit }} caractères.',
+                        minMessage: 'Le mot de passe doit contenir au moins {{ limit }} caractères.',
                     ),
                 ],
             ]);
