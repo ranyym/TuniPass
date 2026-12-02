@@ -10,7 +10,7 @@ use App\Enum\CmdStatut;
 use Doctrine\ORM\EntityManagerInterface;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
 
-class EventHubFunctionalTest extends WebTestCase
+class TuniPassFunctionalTest extends WebTestCase
 {
     public function testPublicCatalogAndEventDetail(): void
     {
