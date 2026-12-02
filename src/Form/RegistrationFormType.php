@@ -51,9 +51,9 @@ class RegistrationFormType extends AbstractType
                 'constraints' => [
                     new NotBlank(message: 'Veuillez saisir un mot de passe.'),
                     new Length(
-                        min: 6,
-                        max: 128,
-                        minMessage: 'Le mot de passe doit contenir au moins {{ limit }} caractères.',
+                        min: 8,
+                        max: 4096,
+                        minMessage: 'Votre mot de passe doit contenir au moins {{ limit }} caractères.',
                     ),
                 ],
             ]);

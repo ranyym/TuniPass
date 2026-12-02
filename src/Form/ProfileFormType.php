@@ -34,9 +34,9 @@ class ProfileFormType extends AbstractType
                 'invalid_message' => 'Les mots de passe ne correspondent pas.',
                 'constraints' => [
                     new Length(
-                        min: 6,
-                        max: 128,
-                        minMessage: 'Le mot de passe doit contenir au moins {{ limit }} caractères.',
+                        min: 8,
+                        max: 4096,
+                        minMessage: 'Votre mot de passe doit contenir au moins {{ limit }} caractères.',
                     ),
                 ],
             ]);
