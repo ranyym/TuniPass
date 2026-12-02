@@ -1,0 +1,18 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ isEdit ? 'Modifier' : 'Ajouter' }} une zone — EventHub Admin{% endblock %}
+
+{% block admin_body %}
+<div class="mb-3">
+    <a href="{{ path('admin_zone_index') }}" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Retour aux zones</a>
+</div>
+<div class="card border-0 shadow-sm col-lg-7">
+    <div class="card-header bg-white fw-bold">{{ isEdit ? 'Modifier la zone' : 'Nouvelle zone' }}</div>
+    <div class="card-body">
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

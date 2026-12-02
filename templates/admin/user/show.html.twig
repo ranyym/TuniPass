@@ -1,0 +1,58 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ client.nomComplet }} — EventHub Admin{% endblock %}
+
+{% block admin_body %}
+<div class="mb-3">
+    <a href="{{ path('admin_user_index') }}" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Retour aux clients</a>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body">
+        <h2 class="h4 fw-bold">{{ client.nomComplet }}</h2>
+        <p class="mb-1"><strong>E-mail :</strong> {{ client.email }}</p>
+        <p class="mb-1"><strong>Téléphone :</strong> {{ client.telephone ?: '—' }}</p>
+        <p class="mb-1"><strong>Inscrit le :</strong> {{ client.createdAt|date('d/m/Y H:i') }}</p>
+        <p class="mb-0">
+            <strong>Statut :</strong>
+            <span class="badge {{ client.isBlocked ? 'bg-danger' : 'bg-success' }}">
+                {{ client.isBlocked ? 'Bloqué' : 'Actif' }}
+            </span>
+        </p>
+    </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="card-header bg-white fw-bold">Historique des commandes ({{ client.orders|length }})</div>
+    <div class="table-responsive">
+        <table class="table align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th>Référence</th>
+                <th>Date</th>
+                <th>Billets</th>
+                <th>Montant</th>
+                <th>Statut</th>
+                <th class="text-end">Action</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for order in client.orders %}
+                <tr>
+                    <td class="fw-bold">{{ order.reference }}</td>
+                    <td>{{ order.dateCommande|date('d/m/Y H:i') }}</td>
+                    <td>{{ order.tickets|length }}</td>
+                    <td>{{ order.montantTotal }} TND</td>
+                    <td><span class="badge {{ order.statut.badgeClass }}">{{ order.statut.label }}</span></td>
+                    <td class="text-end">
+                        <a href="{{ path('admin_order_show', {id: order.id}) }}" class="btn btn-outline-primary btn-sm">Voir</a>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="6" class="text-center text-muted py-4">Aucune commande pour ce client.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

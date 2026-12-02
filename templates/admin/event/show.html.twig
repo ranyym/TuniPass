@@ -1,0 +1,72 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ event.titre }} — EventHub Admin{% endblock %}
+
+{% block admin_body %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <a href="{{ path('admin_event_index') }}" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Retour aux événements</a>
+        <h1 class="h3 fw-bold mt-1 mb-0">{{ event.titre }}</h1>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="{{ path('admin_event_edit', {id: event.id}) }}" class="btn btn-outline-primary btn-sm">Modifier</a>
+        <a href="{{ path('admin_typeticket_new', {event_id: event.id}) }}" class="btn btn-primary btn-sm">
+            <i class="bi bi-plus-lg me-1"></i>Ajouter un type de billet
+        </a>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            {% if event.affiche %}
+                <img src="{{ asset('uploads/events/' ~ event.affiche) }}" class="card-img-top" style="max-height: 260px; object-fit: cover;" alt="{{ event.titre }}">
+            {% endif %}
+            <div class="card-body">
+                <p><span class="badge {{ event.statut.badgeClass }}">{{ event.statut.label }}</span></p>
+                <p class="mb-1"><strong>Catégorie :</strong> {{ event.category.nom }}</p>
+                <p class="mb-1"><strong>Lieu :</strong> {{ event.venue.nom }} ({{ event.venue.ville }})</p>
+                <p class="mb-1"><strong>Date :</strong> {{ event.date|date('d/m/Y à H:i') }}</p>
+                <p class="mb-0 text-muted small mt-3">{{ event.description }}</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold d-flex justify-content-between align-items-center">
+                <span>Types de billets configurés</span>
+                <span class="badge bg-primary">{{ event.totalVendu }} / {{ event.totalPlaces }} vendus</span>
+            </div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th>Nom</th>
+                        <th>Zone</th>
+                        <th>Prix</th>
+                        <th>Vendus / Quota</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for tt in event.typeTickets %}
+                        <tr>
+                            <td class="fw-bold">{{ tt.nom }}</td>
+                            <td>{{ tt.zone.nom }} ({{ tt.zone.capacite }} pl.)</td>
+                            <td>{{ tt.prix }} TND</td>
+                            <td>{{ tt.totalVendu }} / {{ tt.quantiteTotale }}</td>
+                            <td class="text-end">
+                                <a href="{{ path('admin_typeticket_edit', {id: tt.id}) }}" class="btn btn-outline-primary btn-sm">Modifier</a>
+                            </td>
+                        </tr>
+                    {% else %}
+                        <tr><td colspan="5" class="text-center text-muted py-4">Aucun type de billet configuré.</td></tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

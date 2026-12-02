@@ -1,0 +1,117 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon panier — EventHub{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 fw-bold mb-0"><i class="bi bi-cart3 me-2 text-primary"></i>Mon panier</h1>
+        {% if items|length > 0 %}
+            <form action="{{ path('app_cart_clear') }}" method="post">
+                <input type="hidden" name="_token" value="{{ csrf_token('cart_clear') }}">
+                <button type="submit" class="btn btn-outline-danger btn-sm">
+                    <i class="bi bi-trash me-1"></i>Vider le panier
+                </button>
+            </form>
+        {% endif %}
+    </div>
+
+    {% if items|length == 0 %}
+        <div class="card border-0 shadow-sm text-center py-5">
+            <div class="card-body">
+                <i class="bi bi-cart-x display-3 text-muted"></i>
+                <h4 class="mt-3">Votre panier est vide</h4>
+                <p class="text-muted">Parcourez notre catalogue d'événements pour ajouter des billets.</p>
+                <a href="{{ path('app_home') }}" class="btn btn-primary">Découvrir les événements</a>
+            </div>
+        </div>
+    {% else %}
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="card border-0 shadow-sm">
+                    <div class="table-responsive">
+                        <table class="table align-middle mb-0">
+                            <thead class="table-light">
+                            <tr>
+                                <th>Événement / Billet</th>
+                                <th>Prix unitaire</th>
+                                <th>Quantité</th>
+                                <th>Sous-total</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {% for item in items %}
+                                {% set tt = item.typeTicket %}
+                                <tr>
+                                    <td>
+                                        <div class="fw-bold">{{ tt.event.titre }}</div>
+                                        <div class="small text-muted">
+                                            {{ tt.nom }} — Zone {{ tt.zone.nom }} ({{ tt.event.date|date('d/m/Y H:i') }})
+                                        </div>
+                                        <div class="small text-success">{{ tt.calculerPlacesRestantes }} place(s) disponible(s)</div>
+                                    </td>
+                                    <td>{{ tt.prix }} TND</td>
+                                    <td style="width: 170px;">
+                                        <form action="{{ path('app_cart_update', {id: tt.id}) }}" method="post" class="d-flex gap-1">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('cart_update_' ~ tt.id) }}">
+                                            <input type="number" name="quantity" value="{{ item.quantity }}" min="1" max="{{ tt.calculerPlacesRestantes }}" class="form-control form-control-sm">
+                                            <button type="submit" class="btn btn-outline-primary btn-sm" title="Mettre à jour">
+                                                <i class="bi bi-check-lg"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                    <td class="fw-bold">{{ item.subtotal|number_format(2, '.', ' ') }} TND</td>
+                                    <td class="text-end">
+                                        <form action="{{ path('app_cart_remove', {id: tt.id}) }}" method="post">
+                                            <input type="hidden" name="_token" value="{{ csrf_token('cart_remove_' ~ tt.id) }}">
+                                            <button type="submit" class="btn btn-outline-danger btn-sm" title="Supprimer">
+                                                <i class="bi bi-x-lg"></i>
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="card border-0 shadow-sm">
+                    <div class="card-body">
+                        <h5 class="fw-bold mb-3">Récapitulatif</h5>
+                        <div class="d-flex justify-content-between mb-2">
+                            <span class="text-muted">Nombre de billets</span>
+                            <span>{{ cart_count() }}</span>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between mb-4">
+                            <span class="fw-bold fs-5">Total</span>
+                            <span class="fw-bold fs-5 text-primary">{{ total|number_format(2, '.', ' ') }} TND</span>
+                        </div>
+
+                        {% if is_granted('ROLE_CLIENT') %}
+                            <form action="{{ path('app_order_checkout') }}" method="post" class="d-grid">
+                                <input type="hidden" name="_token" value="{{ csrf_token('order_checkout') }}">
+                                <button type="submit" class="btn btn-success btn-lg">
+                                    <i class="bi bi-check2-circle me-1"></i>Valider la commande
+                                </button>
+                            </form>
+                        {% else %}
+                            <div class="alert alert-info small mb-3">
+                                Vous devez être connecté pour valider votre commande.
+                            </div>
+                            <div class="d-grid gap-2">
+                                <a href="{{ path('app_login') }}" class="btn btn-primary">Se connecter</a>
+                                <a href="{{ path('app_register') }}" class="btn btn-outline-primary">Créer un compte</a>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

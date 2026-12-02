@@ -1,0 +1,49 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Lieux — EventHub Admin{% endblock %}
+
+{% block admin_body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold mb-0">Gestion des lieux (Venues)</h1>
+    <a href="{{ path('admin_venue_new') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Ajouter</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Nom</th>
+                <th>Adresse</th>
+                <th>Ville</th>
+                <th>Capacité max</th>
+                <th>Zones</th>
+                <th class="text-end">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for venue in venues %}
+                <tr>
+                    <td>{{ venue.id }}</td>
+                    <td class="fw-bold">{{ venue.nom }}</td>
+                    <td class="small text-muted">{{ venue.adresse }}</td>
+                    <td>{{ venue.ville }}</td>
+                    <td>{{ venue.capaciteMax }}</td>
+                    <td><span class="badge bg-info text-dark">{{ venue.zones|length }} ({{ venue.capaciteZonesUtilisee }} pl.)</span></td>
+                    <td class="text-end">
+                        <a href="{{ path('admin_venue_edit', {id: venue.id}) }}" class="btn btn-outline-primary btn-sm">Modifier</a>
+                        <form action="{{ path('admin_venue_delete', {id: venue.id}) }}" method="post" class="d-inline" onsubmit="return confirm('Supprimer ce lieu ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete_venue_' ~ venue.id) }}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7" class="text-center text-muted py-4">Aucun lieu enregistré.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

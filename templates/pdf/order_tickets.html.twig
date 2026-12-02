@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: "DejaVu Sans", sans-serif; color: #1e293b; margin: 20px; }
+        .ticket-box { border: 2px solid #2563eb; border-radius: 10px; overflow: hidden; margin-bottom: 24px; page-break-inside: avoid; }
+        .header { background: #1e3a8a; color: #ffffff; padding: 14px 18px; }
+        .header h2 { margin: 0; font-size: 18px; }
+        .header p { margin: 4px 0 0; font-size: 11px; color: #cbd5e1; }
+        .content { padding: 16px 18px; }
+        table.info { width: 100%; border-collapse: collapse; }
+        table.info td { vertical-align: top; }
+        .label { color: #64748b; font-size: 10px; text-transform: uppercase; }
+        .value { font-weight: bold; font-size: 13px; margin-bottom: 8px; }
+        .qr-cell { width: 155px; text-align: center; border-left: 1px dashed #cbd5e1; padding-left: 14px; }
+        .footer { background: #f8fafc; padding: 8px 18px; font-size: 10px; color: #64748b; border-top: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+{% for entry in entries %}
+    {% set ticket = entry.ticket %}
+    {% set event = entry.event %}
+    {% set typeTicket = entry.typeTicket %}
+    <div class="ticket-box">
+        <div class="header">
+            <h2>EventHub — {{ event.titre }}</h2>
+            <p>Commande {{ order.reference }} | Billet {{ ticket.numTicket }} | Place {{ ticket.numPlace }}</p>
+        </div>
+        <div class="content">
+            <table class="info">
+                <tr>
+                    <td>
+                        <div class="label">Date et heure</div>
+                        <div class="value">{{ event.date|date('d/m/Y à H:i') }}</div>
+
+                        <div class="label">Lieu</div>
+                        <div class="value">{{ event.venue.nom }} — {{ event.venue.ville }}</div>
+
+                        <div class="label">Catégorie &amp; Zone</div>
+                        <div class="value">{{ typeTicket.nom }} ({{ typeTicket.zone.nom }}) — {{ ticket.prixUnitaire }} TND</div>
+
+                        <div class="label">Titulaire</div>
+                        <div class="value">{{ order.user.nomComplet }}</div>
+                    </td>
+                    <td class="qr-cell">
+                        <img src="{{ entry.qrDataUri }}" alt="QR Code" width="130" height="130">
+                        <div style="font-size: 10px; font-weight: bold;">{{ ticket.numTicket }}</div>
+                    </td>
+                </tr>
+            </table>
+        </div>
+        <div class="footer">
+            Billet nominatif généré automatiquement par EventHub.
+        </div>
+    </div>
+{% endfor %}
+</body>
+</html>

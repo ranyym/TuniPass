@@ -1,0 +1,21 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ isEdit ? 'Modifier' : 'Ajouter' }} un type de billet — EventHub Admin{% endblock %}
+
+{% block admin_body %}
+<div class="mb-3">
+    <a href="{{ path('admin_typeticket_index') }}" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Retour aux types de billets</a>
+</div>
+<div class="card border-0 shadow-sm col-lg-7">
+    <div class="card-header bg-white fw-bold">
+        {{ isEdit ? 'Modifier le type de billet' : 'Nouveau type de billet' }}
+        {% if fixedEvent %} — {{ fixedEvent.titre }}{% endif %}
+    </div>
+    <div class="card-body">
+        {{ form_start(form) }}
+        {{ form_widget(form) }}
+        <button type="submit" class="btn btn-primary mt-2">Enregistrer</button>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

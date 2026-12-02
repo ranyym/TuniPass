@@ -1,0 +1,49 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Types de billets — EventHub Admin{% endblock %}
+
+{% block admin_body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold mb-0">Gestion des types de billets</h1>
+    <a href="{{ path('admin_typeticket_new') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Ajouter</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th>Événement</th>
+                <th>Type de billet</th>
+                <th>Zone</th>
+                <th>Prix</th>
+                <th>Vendus / Quota</th>
+                <th>Restantes</th>
+                <th class="text-end">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for tt in typeTickets %}
+                <tr>
+                    <td class="fw-semibold">{{ tt.event.titre }}</td>
+                    <td class="fw-bold">{{ tt.nom }}</td>
+                    <td>{{ tt.zone.nom }} ({{ tt.zone.venue.nom }})</td>
+                    <td>{{ tt.prix }} TND</td>
+                    <td>{{ tt.totalVendu }} / {{ tt.quantiteTotale }}</td>
+                    <td><span class="badge bg-success">{{ tt.calculerPlacesRestantes }}</span></td>
+                    <td class="text-end">
+                        <a href="{{ path('admin_typeticket_edit', {id: tt.id}) }}" class="btn btn-outline-primary btn-sm">Modifier</a>
+                        <form action="{{ path('admin_typeticket_delete', {id: tt.id}) }}" method="post" class="d-inline" onsubmit="return confirm('Supprimer ce type de billet ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete_typeticket_' ~ tt.id) }}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7" class="text-center text-muted py-4">Aucun type de billet.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

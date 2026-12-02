@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: "DejaVu Sans", sans-serif; color: #1e293b; margin: 24px; }
+        .ticket-box { border: 2px solid #2563eb; border-radius: 10px; overflow: hidden; }
+        .header { background: #1e3a8a; color: #ffffff; padding: 18px 22px; }
+        .header h1 { margin: 0; font-size: 20px; }
+        .header p { margin: 4px 0 0; font-size: 12px; color: #cbd5e1; }
+        .content { padding: 20px 22px; }
+        table.info { width: 100%; border-collapse: collapse; }
+        table.info td { vertical-align: top; padding: 6px 0; font-size: 13px; }
+        .label { color: #64748b; font-size: 11px; text-transform: uppercase; }
+        .value { font-weight: bold; font-size: 14px; margin-bottom: 10px; }
+        .qr-cell { width: 170px; text-align: center; border-left: 1px dashed #cbd5e1; padding-left: 16px; }
+        .footer { background: #f8fafc; padding: 10px 22px; font-size: 11px; color: #64748b; border-top: 1px solid #e2e8f0; }
+    </style>
+</head>
+<body>
+<div class="ticket-box">
+    <div class="header">
+        <h1>EventHub — E-Billet Officiel</h1>
+        <p>Commande {{ order.reference }} | Billet {{ ticket.numTicket }}</p>
+    </div>
+    <div class="content">
+        <table class="info">
+            <tr>
+                <td>
+                    <div class="label">Événement</div>
+                    <div class="value">{{ event.titre }}</div>
+
+                    <div class="label">Date et heure</div>
+                    <div class="value">{{ event.date|date('d/m/Y à H:i') }}</div>
+
+                    <div class="label">Lieu</div>
+                    <div class="value">{{ event.venue.nom }} — {{ event.venue.adresse }}, {{ event.venue.ville }}</div>
+
+                    <div class="label">Type de billet &amp; Zone</div>
+                    <div class="value">{{ typeTicket.nom }} ({{ typeTicket.zone.nom }}) — Place {{ ticket.numPlace }}</div>
+
+                    <div class="label">Titulaire</div>
+                    <div class="value">{{ order.user.nomComplet }} ({{ order.user.email }})</div>
+
+                    <div class="label">Prix</div>
+                    <div class="value">{{ ticket.prixUnitaire }} TND</div>
+                </td>
+                <td class="qr-cell">
+                    <img src="{{ qrDataUri }}" alt="QR Code" width="145" height="145">
+                    <div style="font-size: 10px; margin-top: 6px; font-weight: bold;">{{ ticket.numTicket }}</div>
+                </td>
+            </tr>
+        </table>
+    </div>
+    <div class="footer">
+        Présentez ce billet (imprimé ou sur smartphone) à l'entrée de l'événement. Chaque QR code est unique.
+    </div>
+</div>
+</body>
+</html>

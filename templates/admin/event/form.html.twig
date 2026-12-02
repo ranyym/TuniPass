@@ -1,0 +1,33 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}{{ isEdit ? 'Modifier' : 'Ajouter' }} un événement — EventHub Admin{% endblock %}
+
+{% block admin_body %}
+<div class="mb-3">
+    <a href="{{ path('admin_event_index') }}" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Retour aux événements</a>
+</div>
+<div class="card border-0 shadow-sm col-lg-9">
+    <div class="card-header bg-white fw-bold">{{ isEdit ? 'Modifier l\'événement' : 'Nouvel événement' }}</div>
+    <div class="card-body">
+        {{ form_start(form) }}
+        <div class="row g-3">
+            <div class="col-md-8">{{ form_row(form.titre) }}</div>
+            <div class="col-md-4">{{ form_row(form.statut) }}</div>
+            <div class="col-md-4">{{ form_row(form.category) }}</div>
+            <div class="col-md-4">{{ form_row(form.venue) }}</div>
+            <div class="col-md-4">{{ form_row(form.date) }}</div>
+            <div class="col-12">{{ form_row(form.description) }}</div>
+            <div class="col-md-6">{{ form_row(form.afficheFile) }}</div>
+            <div class="col-md-6">{{ form_row(form.galleryFiles) }}</div>
+        </div>
+        {% if isEdit and event.affiche %}
+            <div class="mt-2">
+                <div class="small text-muted mb-1">Affiche actuelle :</div>
+                <img src="{{ asset('uploads/events/' ~ event.affiche) }}" alt="{{ event.titre }}" class="rounded" style="max-height: 120px;">
+            </div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary mt-4">Enregistrer l'événement</button>
+        {{ form_end(form) }}
+    </div>
+</div>
+{% endblock %}

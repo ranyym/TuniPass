@@ -1,0 +1,27 @@
+{% set route = app.request.attributes.get('_route') %}
+<nav class="nav flex-column">
+    <a class="nav-link {{ route == 'admin_dashboard' ? 'active' }}" href="{{ path('admin_dashboard') }}">
+        <i class="bi bi-speedometer2 me-2"></i>Tableau de bord
+    </a>
+    <a class="nav-link {{ route starts with 'admin_event' ? 'active' }}" href="{{ path('admin_event_index') }}">
+        <i class="bi bi-calendar-event me-2"></i>Événements
+    </a>
+    <a class="nav-link {{ route starts with 'admin_category' ? 'active' }}" href="{{ path('admin_category_index') }}">
+        <i class="bi bi-tags me-2"></i>Catégories
+    </a>
+    <a class="nav-link {{ route starts with 'admin_venue' ? 'active' }}" href="{{ path('admin_venue_index') }}">
+        <i class="bi bi-geo-alt me-2"></i>Lieux
+    </a>
+    <a class="nav-link {{ route starts with 'admin_zone' ? 'active' }}" href="{{ path('admin_zone_index') }}">
+        <i class="bi bi-grid-3x3-gap me-2"></i>Zones
+    </a>
+    <a class="nav-link {{ route starts with 'admin_typeticket' ? 'active' }}" href="{{ path('admin_typeticket_index') }}">
+        <i class="bi bi-ticket-perforated me-2"></i>Types de billets
+    </a>
+    <a class="nav-link {{ route starts with 'admin_order' ? 'active' }}" href="{{ path('admin_order_index') }}">
+        <i class="bi bi-receipt me-2"></i>Commandes
+    </a>
+    <a class="nav-link {{ route starts with 'admin_user' ? 'active' }}" href="{{ path('admin_user_index') }}">
+        <i class="bi bi-people me-2"></i>Clients
+    </a>
+</nav>

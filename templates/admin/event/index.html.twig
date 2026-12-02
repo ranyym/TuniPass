@@ -1,0 +1,63 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Événements — EventHub Admin{% endblock %}
+
+{% block admin_body %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h3 fw-bold mb-0">Gestion des événements</h1>
+    <a href="{{ path('admin_event_new') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-lg me-1"></i>Ajouter un événement</a>
+</div>
+
+<div class="card border-0 shadow-sm">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+            <thead class="table-light">
+            <tr>
+                <th>Affiche</th>
+                <th>Titre</th>
+                <th>Catégorie / Lieu</th>
+                <th>Date</th>
+                <th>Statut</th>
+                <th>Remplissage</th>
+                <th class="text-end">Actions</th>
+            </tr>
+            </thead>
+            <tbody>
+            {% for event in events %}
+                <tr>
+                    <td style="width: 72px;">
+                        {% if event.affiche %}
+                            <img src="{{ asset('uploads/events/' ~ event.affiche) }}" alt="{{ event.titre }}" class="rounded" style="width: 56px; height: 42px; object-fit: cover;">
+                        {% else %}
+                            <span class="badge bg-secondary">N/A</span>
+                        {% endif %}
+                    </td>
+                    <td class="fw-bold">{{ event.titre }}</td>
+                    <td class="small">
+                        <div>{{ event.category.nom }}</div>
+                        <div class="text-muted">{{ event.venue.nom }} ({{ event.venue.ville }})</div>
+                    </td>
+                    <td class="small">{{ event.date|date('d/m/Y H:i') }}</td>
+                    <td><span class="badge {{ event.statut.badgeClass }}">{{ event.statut.label }}</span></td>
+                    <td class="small">{{ event.totalVendu }} / {{ event.totalPlaces }} ({{ event.tauxRemplissage }}%)</td>
+                    <td class="text-end">
+                        <a href="{{ path('admin_event_show', {id: event.id}) }}" class="btn btn-outline-info btn-sm">Détails</a>
+                        <a href="{{ path('admin_event_edit', {id: event.id}) }}" class="btn btn-outline-primary btn-sm">Modifier</a>
+                        <form action="{{ path('admin_event_delete', {id: event.id}) }}" method="post" class="d-inline" onsubmit="return confirm('Supprimer cet événement ?');">
+                            <input type="hidden" name="_token" value="{{ csrf_token('delete_event_' ~ event.id) }}">
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Supprimer</button>
+                        </form>
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="7" class="text-center text-muted py-4">Aucun événement.</td></tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+
+<div class="d-flex justify-content-center mt-4">
+    {{ knp_pagination_render(events) }}
+</div>
+{% endblock %}

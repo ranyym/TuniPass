@@ -1,0 +1,65 @@
+{% extends 'admin/layout.html.twig' %}
+
+{% block title %}Commande {{ order.reference }} — EventHub Admin{% endblock %}
+
+{% block admin_body %}
+<div class="mb-3">
+    <a href="{{ path('admin_order_index') }}" class="text-decoration-none small"><i class="bi bi-arrow-left me-1"></i>Retour aux commandes</a>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">Informations commande</div>
+            <div class="card-body">
+                <p><strong>Référence :</strong> {{ order.reference }}</p>
+                <p><strong>Client :</strong> {{ order.user.nomComplet }} ({{ order.user.email }})</p>
+                <p><strong>Date :</strong> {{ order.dateCommande|date('d/m/Y à H:i') }}</p>
+                <p><strong>Montant total :</strong> <span class="fs-5 fw-bold text-primary">{{ order.montantTotal }} TND</span></p>
+                <p><strong>Statut actuel :</strong> <span class="badge {{ order.statut.badgeClass }}">{{ order.statut.label }}</span></p>
+
+                <hr>
+                <form action="{{ path('admin_order_status', {id: order.id}) }}" method="post" class="d-flex gap-2">
+                    <input type="hidden" name="_token" value="{{ csrf_token('admin_order_status_' ~ order.id) }}">
+                    <select name="statut" class="form-select">
+                        {% for status in statuses %}
+                            <option value="{{ status.value }}" {{ order.statut == status ? 'selected' }}>{{ status.label }}</option>
+                        {% endfor %}
+                    </select>
+                    <button type="submit" class="btn btn-primary">Mettre à jour</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-7">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-white fw-bold">Billets de la commande ({{ order.tickets|length }})</div>
+            <div class="table-responsive">
+                <table class="table align-middle mb-0">
+                    <thead class="table-light">
+                    <tr>
+                        <th>N° Billet</th>
+                        <th>Événement</th>
+                        <th>Type / Zone</th>
+                        <th>Place</th>
+                        <th>Prix</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {% for ticket in order.tickets %}
+                        <tr>
+                            <td class="font-monospace small">{{ ticket.numTicket }}</td>
+                            <td>{{ ticket.typeTicket.event.titre }}</td>
+                            <td>{{ ticket.typeTicket.nom }} ({{ ticket.typeTicket.zone.nom }})</td>
+                            <td><span class="badge bg-dark">{{ ticket.numPlace }}</span></td>
+                            <td>{{ ticket.prixUnitaire }} TND</td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
